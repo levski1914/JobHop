@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-
+import Link from "next/link";
+import { AuthProvider, useAuth } from "./provider/AuthProvider";
+import AuthButtons from "@/components/AuthButtons";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -19,16 +21,38 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+    <html lang="bg">
+      <body className="bg-gray-50 text-gray-900">
+        <AuthProvider>
+          <Header />
+          <main className="max-w-6xl mx-auto px-4 py-6">{children}</main>
+        </AuthProvider>
       </body>
     </html>
+  );
+}
+
+function Header() {
+  return (
+    <header className="border-b border-b-indigo-900 bg-white">
+      <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+        <Link href="/jobs" className="font-semibold text-4xl text-indigo-600">
+          JobHop
+        </Link>
+        <nav className="flex items-center gap-3 text-sm">
+          <Link href="/jobs" className="hover:underline text-indigo-600">
+            Обяви
+          </Link>
+          <Link href="/profile" className="hover:underline text-indigo-600">
+            Профил
+          </Link>
+          <AuthButtons />
+        </nav>
+      </div>
+    </header>
   );
 }
